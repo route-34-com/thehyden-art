@@ -30,7 +30,7 @@ Website for **thehyden.art**: hand-painted Indian heritage wallpapers, murals, w
 ```
 index.html     THE SITE (redesign, 14 Oct 2026 night). Inline CSS + JS, no build step
 library.css/js The Wallpaper Library (walnut cabinet of rolls; classes L-, ids lib-). Used by index.html
-tryon.js       "Try it on your wall" (3 real rooms with CSS clip-path walls, your own photo or live camera mapped with four corner dots via matrix3d, "Hold this view" freezes the camera frame, before/after, tints). Used
+tryon.js       "Try it on your wall" (7 real rooms with CSS clip-path walls, your own photo or live camera mapped with four corner dots via matrix3d, "Hold this view" freezes the camera frame, before/after, tints). Used
 netmap.js      World + India maps (world: India to 20 countries in black; India: outline + 18 cities). Used
 gallery.js     159 Instagram works (img/g/NNN.jpg), categories room/art/studio
 settings.js    WhatsApp number 917032382063 (Mrudhula, given 2 Nov 2026). All enquiry links go through window.hydenAsk(text) in collections.js (wa.me + ig.me with a prefilled message)
@@ -44,6 +44,7 @@ collections.js THE ONE DESIGN LIST: window.DESIGNS (key = Library shelf slug: na
                Names: South Indian (Telugu) per Mrudhula 2 Nov ('South Indian but a little contemporary'); IG names where readable (Madhumalika = parrot, Vanam = trellis).
                Sub-categories show Telugu + English (Ekam/Solos, Jodi/Duos & Sets, Mala/Patterns, Katha/Storyscapes; Anchu/Classic Edges, Pattu Anchu/Layered Edges).
                Collection page has an Enquiry list (localStorage 'hyden-enq'): add designs, send all in one WhatsApp/Instagram message
+               Search (top bar) matches name, category, sub-category, Telugu, KEYWORDS and room tag (8 Dec 2026)
                8 Dec 2026: rebuilt Decals (44) and Borders from her Drive folder 'thehyden.art' (DECAL/Stand alones|Combination|Repetition|Story,
                BORDER/Simple|Combination with borders, Interiors/<room> = the same rooms with a bare wall). Her folder decides the sub-category per photo;
                Story was empty so Katha/Storyscapes is hidden. Items from her folders: x(name,sub,slug,n,room,before) -> img/c/<slug>-N.jpg,
@@ -66,18 +67,18 @@ backups/2026-10-14/  every earlier version (index.before-*.html); GitHub has the
 ## Homepage sections (current index.html)
 - **Type and colour:** since 2 Nov 2026 (Hari asked for new fonts, "professional and clean"): headings and hero Newsreader (opsz, 400/500, italic accents), body Manrope. Before that: DM Serif Display + DM Sans with a Playfair Display hero. Tried and rejected: Bodoni Moda (too thin), Fraunces (right thickness, wrong face), Cormorant Garamond. Button hover fills walnut brown with white label (green was rejected). Never put a transform on .btn i (it lifts the fill over the label). Instagram links are the small gradient Instagram logo (svg .igi, gradient #ig-g defined after <body>). Whites only: #ffffff, #faf8f5, #f4f1ec, #efebe4 by section; text charcoal #2d2a26; accent walnut brown #7a4a2a (--gold; pale --turmeric #e6d8c8; deeper #5a3219 in the hero italic). Pink, then indigo, were replaced on Hari's request, 14 Oct.
 1. **Nav**: logo + thehyden.art, links (Collections → collection.html, Murals, Try it on, Projects, Founder, Enquire); frosted white once you scroll; full-screen menu on phones.
-2. **Hero (long scroll)**: Nabhi Kamalam pastel mural pinned in a 420svh section (image 300svh tall); the painting pans upward with scroll; the headline block is fixed at the viewport centre the whole time (no easing); once the hero's bottom edge rises to meet it, it stops there and leaves with the hero (JS: y=min(y1, y0+scroll past the pin)). No white wash over the art. Uses `img/wall-pastel-tall.jpg` (1600x2164): her original on top, unchanged, plus ~900px of extra water below built WITHOUT AI from her own water texture and lotus cut-outs, with the kolam borders tiled (407px repeat). Script: `backups/2026-10-14/extend-hero.py`. Mirroring/repeating the whole mural looked bad and was dropped. AI outpainting (Runway) was blocked: 0 credits. A taller file from her is still best.
+2. **Hero (long scroll)**: Nabhi Kamalam pastel mural pinned in a 420svh section (image 300svh tall; portrait phones 230svh / 135svh so the mural isn't over-zoomed); the painting pans upward with scroll; the headline block is fixed at the viewport centre the whole time (no easing); once the hero's bottom edge rises to meet it, it stops there and leaves with the hero (JS: y=min(y1, y0+scroll past the pin)). No white wash over the art. Uses `img/wall-pastel-tall.jpg` (1600x2164): her original on top, unchanged, plus ~900px of extra water below built WITHOUT AI from her own water texture and lotus cut-outs, with the kolam borders tiled (407px repeat). Script: `backups/2026-10-14/extend-hero.py`. Mirroring/repeating the whole mural looked bad and was dropped. AI outpainting (Runway) was blocked: 0 credits. A taller file from her is still best.
 3. **Manifesto** (heading + room photo img/g/043 at 5:4 on the right) + four selling points with black line icons (compass, networked globe (9 nodes), networked India outline from netmap.js (18 cities, 28 links), house + office); **marquee** of design names.
 3b. **The collections** (#collections): 5 tiles from collections.js linking to collection.html#<key>.
 4. **The Painted Wheel**: 3D rotating ring of 12 paintings (backs visible), drag or sideways scroll, tap to open.
-5. **The murals**: 8 designs in a 2-column grid; each card = painting (2/3) + room photo (1/3) side by side, name row with Instagram logo; wipe-in reveals; lightbox.
+5. **The murals**: 8 designs in a 2-column grid; each card = painting (2/3) + room photo (1/3) side by side, name row with Instagram logo; wipe-in reveals; lightbox. Phones (<=600px) stack painting over a 16:10 room photo.
 5a. **Before & after** (#walls): 6 drag sliders from SHOW.walls ([name, photo no.]) in collections.js, each linking to collection.html?d=<name>&p=<n>.
 5b. **Motif band** (.motif-band) between murals and library: her kolam (img/motif/kolam.png, repeat-x) with lamp, lotus, elephant, origami bird, lamp cut-outs.
 6. **The Wallpaper Library** (library.css/js), cabinet full width.
-7. **Try it on your wall** (tryon.js). Living hall = img/rooms/living.jpg (img/g/125 with the framed print removed by harmonic fill, no AI; script backups/2026-10-14/deframe-living.py; wall clipped above the sideboard, cut around the three vases). Murals sit in a .T-mu layer sized to the wall height (room `wb`), so they aren't hidden behind furniture; Zoom slider scales patterns and murals. Before/after + Zoom live in the right panel. The old 051 room was dropped because the plant cut-out left a patch.
+7. **Try it on your wall** (tryon.js). Living hall = img/rooms/living.jpg (img/g/125 with the framed print removed by harmonic fill, no AI; script backups/2026-10-14/deframe-living.py; wall clipped above the sideboard, cut around the three vases). Murals sit in a .T-mu layer sized to the wall height (room `wb`), so they aren't hidden behind furniture; Zoom slider scales patterns and murals. Before/after + Zoom live in the right panel. The old 051 room was dropped because the plant cut-out left a patch. 8 Dec 2026: added Pooja room, Entrance, Study, Kitchen (img/rooms/pooja|entrance|study|kitchen.jpg) from her Drive folder Interiors/Unused (renders she marked unused: confirm with Mrudhula she's fine with them on the site). Their walls are polygon(evenodd,...) clips with holes cut around furniture; generated by a scratchpad script, not kept in the repo.
 8. **Cafés & kitchens**: 5 storefronts + world and India maps (netmap.js). Only USA and UK are verified client countries; the other 18 world markers were Hari's request ("top places").
 9. **Gallery**: removed 8 Dec 2026 (Sharan: repeated Collections; Founder has process photos). gallery.js and img/g stay (img/g feeds other sections).
-10. **Founder**: photo, "Hi, I'm *Mrudhula.*", quote, bio, credential pills, three process photos.
+10. **Founder**: photo (img/mrudula.jpg with width/height set, else it collapsed to 0 height on phones), "Hi, I'm *Mrudhula.*", quote, bio, credential pills, three process photos.
 11. **Begin with your wall**: Instagram DM button (WhatsApp when set).
 
 ## Ideas reviewed on 15 Oct 2026
@@ -87,6 +88,7 @@ backups/2026-10-14/  every earlier version (index.before-*.html); GitHub has the
 
 ## Deployment (Vercel, from 2 Nov 2026)
 - Main site deploys on **Vercel** (Sharan's team "Sharan Kumar R's projects"), auto-deployed on every push to `main` of route-34-com/thehyden-art (GitHub repo connected 2 Nov 2026; other branches get preview URLs). Static, no build (`vercel.json`); `.vercelignore` keeps CLAUDE.md, README, backups, coming-soon, mocks, recordings, data out.
+- Live main-site URL: https://thehyden.route34solutions.com (verify deploys there with curl after pushing).
 - The thehyden.art domain still points at the Cloudflare coming-soon worker; moving it to Vercel needs Hari's go-ahead.
 
 ## Deployment (Cloudflare, coming-soon)
