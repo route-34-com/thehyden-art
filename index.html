@@ -694,7 +694,7 @@ svg[data-map=india] path:first-of-type:not(.im-line){opacity:.35}
 </div>
 
 <script src="settings.js"></script>
-<script src="collections.js?v=20261208b"></script>
+<script src="collections.js?v=20261208c"></script>
 <script src="gallery.js?v=20261208"></script>
 <script>
 (function(){
@@ -807,10 +807,10 @@ svg[data-map=india] path:first-of-type:not(.im-line){opacity:.35}
   /* before & after */
   var bg=$('#ba-grid');
   if(bg&&window.COLLECTIONS&&SH.walls){
-    var BA=[]; SH.walls.forEach(function(n){window.COLLECTIONS.forEach(function(c){c.items.forEach(function(it){
-      if(it[0]===n&&it[4]&&it[4].before.length){var j=it[4].before[0];BA.push({c:c,it:it,a:it[2][j],b:it[2][j].replace(/\.jpg$/,'b.jpg')})}})})});
+    var BA=[]; SH.walls.forEach(function(w){var n=w[0],p=w[1]-1;window.COLLECTIONS.forEach(function(c){c.items.forEach(function(it){
+      if(it[0]===n&&it[4]&&it[4].before.indexOf(p)>-1){var j=p;BA.push({c:c,it:it,a:it[2][j],b:it[2][j].replace(/\.jpg$/,'b.jpg')})}})})});
     bg.innerHTML=BA.map(function(x,i){
-      var s=x.c.subs.filter(function(q){return q[0]===x.it[1]})[0], href='collection.html?d='+encodeURIComponent(x.it[0])+'#'+x.c.key;
+      var s=x.c.subs.filter(function(q){return q[0]===x.it[1]})[0], href='collection.html?d='+encodeURIComponent(x.it[0])+'&p='+(x.it[2].indexOf(x.a)+1)+'#'+x.c.key;
       return '<li class="rv" style="transition-delay:'+(i%3*.08)+'s"><div class="ba-fig"><img src="'+x.a+'" alt="'+x.it[0]+' on the wall" loading="lazy"><img class="b" src="'+x.b+'" alt="The same wall, bare" loading="lazy">'+
         '<input type="range" min="0" max="100" value="50" aria-label="'+x.it[0]+': before and after"><span class="h"></span><span class="l bl">Before</span><span class="l al">After</span></div>'+
         '<a class="ba-t" href="'+href+'"><b>'+x.it[0]+'</b><span>'+x.c.name+(s?' · '+s[1]:'')+'</span></a></li>'}).join('');
