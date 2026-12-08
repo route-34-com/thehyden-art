@@ -184,17 +184,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 @keyframes imsheen{0%{transform:translateX(0)}60%,100%{transform:translateX(150px)}}
 svg[data-map=india] path:first-of-type:not(.im-line){opacity:.22}
 
-/* ---------- gallery ---------- */
-.gal-f{display:flex;gap:10px;flex-wrap:wrap;justify-self:end;padding-bottom:1em}
-.gal-f button{border:1px solid var(--ink);border-radius:999px;padding:10px 16px 9px;font:500 14px/1 var(--sans);transition:background .3s,color .3s}
-.gal-f button[aria-pressed="true"],.gal-f button:hover{background:var(--ink);color:var(--paper)}
-.grid{display:flex;align-items:flex-start;gap:12px;padding:0 var(--pad)}
-.gcol{flex:1;min-width:0}
-.grid button{display:block;width:100%;margin:0 0 12px;overflow:hidden;cursor:zoom-in;background:var(--w3)}
-.grid button.new{animation:gin .8s var(--ease) both}
-@keyframes gin{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-.grid img{width:100%;height:auto;transition:transform 1.2s var(--ease)}
-.grid button:hover img{transform:scale(1.04)}
 .more{display:flex;justify-content:center;padding:36px 0 clamp(80px,10vw,140px)}
 
 /* ---------- founder ---------- */
@@ -303,7 +292,6 @@ body{color:var(--ink)}
 .wm-ring,.wm-route,.im-line{stroke:var(--turmeric)}
 .wm-home,.wm-home-halo{fill:var(--turmeric)}
 .mu-name{border-top-color:var(--ink)}
-.gal-f button{border-color:var(--ink)}
 ::selection{background:var(--gold);color:var(--ink)}
 :focus-visible{outline-color:var(--gold)}
 
@@ -483,14 +471,14 @@ svg[data-map=india] path:first-of-type:not(.im-line){opacity:.35}
   .hero-img{object-position:24% 35%}
   .hero-txt{grid-template-columns:1fr}.hero-side{align-items:flex-start;text-align:left}
   .pillars{grid-template-columns:1fr}.pillars li{border-right:0;padding:24px 0!important;border-bottom:1px solid rgba(250,246,239,.12)}
-  .sh{grid-template-columns:1fr}.sh p,.gal-f{justify-self:start}
+  .sh{grid-template-columns:1fr}.sh p{justify-self:start}
   .mu .art,.mu .room,.mu.flip .art,.mu.flip .room{grid-column:1/-1;grid-row:auto;margin:0}
   .mu .room{width:70%;justify-self:end;margin-top:-18%!important;border:6px solid var(--paper)}
   .mu-name{flex-wrap:wrap}
   .proj{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:70%;overflow-x:auto;scroll-snap-type:x mandatory}
   .proj li{scroll-snap-align:start}
   .reach{grid-template-columns:1fr}
-  .grid{gap:10px}
+
   .f-strip{grid-template-columns:1fr 1fr 1fr}
   .lb-stage{padding:0 8px}
 }
@@ -510,14 +498,14 @@ svg[data-map=india] path:first-of-type:not(.im-line){opacity:.35}
 <header class="nav" id="nav">
   <a class="brand" href="#top" aria-label="thehyden.art, home"><img src="brand/logo-512.png" width="40" height="40" alt="">thehyden.art</a>
   <nav class="links" aria-label="Main">
-    <a href="collection.html">Collections</a><a href="#murals">Murals</a><a href="#tryon">Try it on</a><a href="#projects">Projects</a><a href="#gallery">Gallery</a><a href="#founder">Founder</a><a href="#enquire">Enquire</a>
+    <a href="collection.html">Collections</a><a href="#murals">Murals</a><a href="#tryon">Try it on</a><a href="#projects">Projects</a><a href="#founder">Founder</a><a href="#enquire">Enquire</a>
   </nav>
   <div class="navr"><a class="ico" href="collection.html?open=search" aria-label="Search designs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a><a class="ico" id="fav-ico" href="collection.html?open=favourites" aria-label="Favourites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3s-7.6-4.6-9.2-9.4C1.7 7.6 3.9 4.3 7.3 4.3c2 0 3.6 1.1 4.7 2.8 1.1-1.7 2.7-2.8 4.7-2.8 3.4 0 5.6 3.3 4.5 6.6-1.6 4.8-9.2 9.4-9.2 9.4z"/></svg><b id="fav-n" hidden>0</b></a></div>
   <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="sheet">Menu</button>
 </header>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Menu">
   <button class="x xb" type="button" id="x" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  <a href="collection.html">Collections</a><a href="#murals">Murals</a><a href="#tryon">Try it on</a><a href="#projects">Projects</a><a href="#gallery">Gallery</a><a href="#founder">Founder</a><a href="#enquire">Enquire</a>
+  <a href="collection.html">Collections</a><a href="#murals">Murals</a><a href="#tryon">Try it on</a><a href="#projects">Projects</a><a href="#founder">Founder</a><a href="#enquire">Enquire</a>
 </div>
 
 <main id="main">
@@ -644,15 +632,6 @@ svg[data-map=india] path:first-of-type:not(.im-line){opacity:.35}
   </div>
 </section>
 
-<!-- GALLERY -->
-<section id="gallery" aria-labelledby="h-ga">
-  <div class="sh"><h2 class="d rv" id="h-ga">Gallery</h2>
-    <div class="gal-f" role="group" aria-label="Filter the gallery"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="room" aria-pressed="false">Rooms</button><button type="button" data-f="art" aria-pressed="false">Artworks</button><button type="button" data-f="studio" aria-pressed="false">Studio</button></div>
-  </div>
-  <div class="grid" id="grid"></div>
-  <div class="more"><button class="btn" type="button" id="more">Show more <i>↓</i></button></div>
-</section>
-
 <!-- FOUNDER -->
 <section class="founder" id="founder" aria-labelledby="h-fo">
   <figure class="wipe"><img src="img/mrudula.jpg" alt="Mrudhula, founder of thehyden.art" loading="lazy"></figure>
@@ -695,7 +674,6 @@ svg[data-map=india] path:first-of-type:not(.im-line){opacity:.35}
 
 <script src="settings.js"></script>
 <script src="collections.js?v=20261208c"></script>
-<script src="gallery.js?v=20261208"></script>
 <script>
 (function(){
   document.documentElement.classList.add('js');
@@ -721,31 +699,6 @@ svg[data-map=india] path:first-of-type:not(.im-line){opacity:.35}
       '<div class="mu-name rv"><h3 class="d">'+m[0]+(m[1]?'<span class="te" lang="te">'+m[1]+'</span>':'')+'</h3><span>'+m[2]+'</span><a href="https://www.instagram.com/'+m[5]+'/" target="_blank" rel="noopener" class="ig-link" aria-label="'+m[0]+' on Instagram"><svg class="igi" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="url(#ig-g)"/><rect x="5.6" y="5.6" width="12.8" height="12.8" rx="3.8" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="16.3" cy="7.7" r="1" fill="#fff"/></svg></a></div></article>';
   }).join('');
   $$('.mu figure').forEach(function(f){f.onclick=function(){open(muItems,+f.dataset.i)}});
-
-  /* gallery */
-  var W=window.WORKS||[], grid=$('#grid'), filter='all', shown=0, list=[], STEP=20, names={room:'Installed room',art:'Artwork',studio:'From the studio'};
-  var cols=[], hs=[], perRow=0;
-  function colCount(){var cs=getComputedStyle(grid),w=grid.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);return Math.max(2,Math.min(4,Math.floor((w+12)/272)))}
-  function setup(){perRow=colCount();grid.innerHTML='';cols=[];hs=[];for(var k=0;k<perRow;k++){var c=document.createElement('div');c.className='gcol';grid.appendChild(c);cols.push(c);hs.push(0)}}
-  function place(i,delay){
-    var w=list[i], k=hs.indexOf(Math.min.apply(null,hs)), b=document.createElement('button');
-    hs[k]+=(w[4]?w[5]/w[4]:1)+.04;
-    b.type='button'; b.dataset.i=i; b.setAttribute('aria-label','Open: '+(w[2]||names[w[1]]).replace(/"/g,''));
-    b.innerHTML='<img src="img/g/'+w[0]+'.jpg" alt="" loading="lazy"'+(w[4]?' width="'+w[4]+'" height="'+w[5]+'"':'')+'>';
-    if(delay!=null){b.className='new';b.style.animationDelay=delay+'ms';b.addEventListener('animationend',function(){b.className='';b.style.animationDelay=''},{once:true})}
-    cols[k].appendChild(b);
-  }
-  function render(){
-    list=W.filter(function(w){return filter==='all'||w[1]===filter});
-    var end=Math.min(list.length,shown+STEP);
-    for(var i=shown;i<end;i++)place(i,(i-shown)*35);
-    shown=end; $('#more').parentNode.hidden=shown>=list.length;
-  }
-  $$('.gal-f button').forEach(function(b){b.onclick=function(){filter=b.dataset.f;$$('.gal-f button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});setup();shown=0;render()}});
-  var rz; addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){if(colCount()===perRow)return;var n=shown;setup();for(var i=0;i<n;i++)place(i)},150)});
-  setup();
-  $('#more').onclick=function(){render()}; render();
-  grid.onclick=function(e){var t=e.target.closest('button');if(!t)return;open(list.map(function(w){return {src:'img/g/'+w[0]+'.jpg',cap:w[2]||names[w[1]],ig:'https://www.instagram.com/'+w[3]+'/'}}),+t.dataset.i)};
 
   /* lightbox */
   var lb=$('#lb'), items=[], at=0, back=null;
