@@ -337,6 +337,7 @@ svg[data-map=india] path:first-of-type:not(.im-line){opacity:.35}
 .hero.hero-long::after{display:none}
 .hl-pin{position:sticky;top:0;height:100svh;overflow:hidden}
 .hl-img{position:absolute;left:50%;top:0;height:300svh;width:auto;min-width:100%;object-fit:cover;max-width:none;will-change:transform}
+@media (max-width:700px) and (orientation:portrait){.hero.hero-long{height:230svh}.hl-img{height:135svh}}
 .hl-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.8) 0%,rgba(255,255,255,0) 14%,rgba(255,255,255,0) 40%,rgba(255,255,255,.85) 100%);pointer-events:none}
 .hero-long h1{color:var(--ink);text-shadow:none!important;max-width:none!important;font-size:clamp(46px,6.2vw,104px)!important}
 .hero-long .hero-side p{color:var(--ink)}
@@ -408,6 +409,7 @@ svg[data-map=india] path:first-of-type:not(.im-line){opacity:.35}
 .mu-name{margin-top:12px!important;padding-top:12px!important;align-items:center!important}
 .mu-name h3{font-size:clamp(26px,2.5vw,42px)!important}
 @media (max-width:860px){.murals{grid-template-columns:1fr}}
+@media (max-width:600px){.mu{grid-template-columns:1fr!important;gap:8px!important}.mu .art,.mu.flip .art{grid-column:1!important;grid-row:1!important}.mu .room,.mu.flip .room{grid-column:1!important;grid-row:2!important;width:auto!important;margin:0!important;border:0!important}.mu .room img{aspect-ratio:16/10!important;height:auto}}
 /* try it on: mural layer sized to the wall, controls in the side panel */
 .T-mu{position:absolute;left:0;right:0;top:0;height:var(--wb,100%);background-size:cover;background-repeat:no-repeat;display:none}
 .T-wall.is-mural .T-mu{display:block;transform-origin:50% 40%;transition:transform .3s var(--ease)}
@@ -438,7 +440,7 @@ svg[data-map=india] path:first-of-type:not(.im-line){opacity:.35}
 .ba-t span{font:500 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;opacity:.55;white-space:nowrap}
 .ba-t:hover b{color:var(--gold)}
 .baw .more{padding-top:clamp(36px,4vw,56px)}
-@media (max-width:900px){.ba-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.ba-grid li{scroll-snap-align:start}}
+@media (max-width:900px){.ba-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);scrollbar-width:none}.ba-grid li{scroll-snap-align:start}}
 @media (prefers-reduced-motion:no-preference){.ba-fig.hint .b,.ba-fig.hint .h{transition:clip-path 1.4s var(--ease),left 1.4s var(--ease)}}
 .col-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(10px,1.4vw,20px);padding:0 var(--pad) clamp(60px,7vw,110px)}
 .col-grid a{display:block}
@@ -448,7 +450,7 @@ svg[data-map=india] path:first-of-type:not(.im-line){opacity:.35}
 .col-grid b{display:flex;justify-content:space-between;align-items:baseline;font:400 clamp(22px,1.9vw,30px)/1.1 var(--display);margin-top:14px;padding-bottom:.08em}
 .col-grid b small{font:500 12px/1 var(--sans);letter-spacing:.14em;opacity:.55}
 .col-grid span{display:block;font-size:14px;opacity:.7;margin-top:4px}
-@media (max-width:900px){.col-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.col-grid li{scroll-snap-align:start}}
+@media (max-width:900px){.col-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62%;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);scrollbar-width:none}.col-grid li{scroll-snap-align:start}}
 .enq .btn+.btn{margin-left:10px}
 .proj figure{border-radius:14px;position:relative;isolation:isolate}
 .links{gap:clamp(12px,1.5vw,24px)!important;margin-left:auto}
@@ -465,7 +467,7 @@ svg[data-map=india] path:first-of-type:not(.im-line){opacity:.35}
   .links{display:none}.menu{display:block}
   .pillars{grid-template-columns:1fr 1fr}.pillars li:nth-child(2){border-right:0}.pillars li:nth-child(3){padding-left:0}
   .proj{grid-template-columns:repeat(3,1fr)}
-  .founder{grid-template-columns:1fr}.founder figure{max-height:70vh}
+  .founder{grid-template-columns:1fr}.founder figure{max-height:70vh;aspect-ratio:932/1100;min-height:0}
 }
 @media (max-width:700px){
   .hero-img{object-position:24% 35%}
@@ -588,7 +590,7 @@ svg[data-map=india] path:first-of-type:not(.im-line){opacity:.35}
 <section class="T" id="tryon" aria-labelledby="h-tryon">
   <div class="T-head"><h2 id="h-tryon">Try it on <em>your wall.</em></h2><p>Choose a room and a design, or upload a photograph of your own wall.</p></div>
   <div class="T-rooms" role="group" aria-label="Choose a room">
-    <button class="T-chip" type="button" data-room="living" aria-pressed="true">Living hall</button><button class="T-chip" type="button" data-room="lounge" aria-pressed="false">Lounge</button><button class="T-chip" type="button" data-room="bedroom" aria-pressed="false">Bedroom</button><label class="T-chip">Your wall<input type="file" accept="image/*" id="T-file" hidden></label><button class="T-chip" type="button" id="T-camera">Camera</button><button class="T-chip" type="button" id="T-snap" hidden>Hold this view</button>
+    <button class="T-chip" type="button" data-room="living" aria-pressed="true">Living hall</button><button class="T-chip" type="button" data-room="lounge" aria-pressed="false">Lounge</button><button class="T-chip" type="button" data-room="bedroom" aria-pressed="false">Bedroom</button><button class="T-chip" type="button" data-room="pooja" aria-pressed="false">Pooja room</button><button class="T-chip" type="button" data-room="entrance" aria-pressed="false">Entrance</button><button class="T-chip" type="button" data-room="study" aria-pressed="false">Study</button><button class="T-chip" type="button" data-room="kitchen" aria-pressed="false">Kitchen</button><label class="T-chip">Your wall<input type="file" accept="image/*" id="T-file" hidden></label><button class="T-chip" type="button" id="T-camera">Camera</button><button class="T-chip" type="button" id="T-snap" hidden>Hold this view</button>
   </div>
   <div class="T-grid">
     <div class="T-stage">
@@ -634,7 +636,7 @@ svg[data-map=india] path:first-of-type:not(.im-line){opacity:.35}
 
 <!-- FOUNDER -->
 <section class="founder" id="founder" aria-labelledby="h-fo">
-  <figure class="wipe"><img src="img/mrudula.jpg" alt="Mrudhula, founder of thehyden.art" loading="lazy"></figure>
+  <figure class="wipe"><img src="img/mrudula.jpg" width="932" height="1100" alt="Mrudhula, founder of thehyden.art" loading="lazy"></figure>
   <div class="f-txt">
     <p class="kicker rv">Meet the founder</p>
     <h2 class="d rv" id="h-fo">Hi, I’m <em>Mrudhula.</em></h2>
@@ -778,7 +780,7 @@ svg[data-map=india] path:first-of-type:not(.im-line){opacity:.35}
 })();
 </script>
 <script src="library.js"></script>
-<script src="tryon.js"></script>
+<script src="tryon.js?v=20261208"></script>
 <script src="netmap.js"></script>
 </body>
 </html>
