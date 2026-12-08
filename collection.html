@@ -56,6 +56,14 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .subs small{font-weight:400;margin-left:7px;opacity:.6}
 .subs a[aria-current]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 
+.rooms{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding:14px var(--pad) 0;font:500 14px/1 var(--sans)}
+.rooms span{font:600 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-right:4px}
+.rooms a{padding:6px 0 5px;color:rgba(45,42,38,.6);border-bottom:1px solid transparent;transition:color .3s,border-color .3s}
+.rooms a:hover{color:var(--ink)}
+.rooms a[aria-current]{color:var(--ink);border-color:var(--ink)}
+.rooms sup,.subs sup{font-size:10px;margin-left:3px;opacity:.55}
+.card .tag{position:absolute;left:12px;bottom:12px;z-index:2;background:rgba(255,255,255,.92);border-radius:999px;padding:7px 11px 6px;font:600 11px/1 var(--sans);letter-spacing:.08em;color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.empty{grid-column:1/-1;color:rgba(45,42,38,.6);padding:40px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:clamp(28px,3vw,44px) clamp(14px,1.8vw,26px);padding:clamp(28px,3vw,44px) var(--pad) clamp(80px,9vw,140px)}
 .card{text-align:left;display:block;width:100%}
 .card figure{aspect-ratio:4/5;overflow:hidden;background:var(--w3);position:relative}
@@ -72,6 +80,17 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .v.open{opacity:1;visibility:visible;transition:opacity .35s}
 .v-stage{position:relative;background:var(--w3);display:flex;align-items:center;justify-content:center;min-height:0;padding:clamp(16px,3vw,40px)}
 .v-stage img{max-width:100%;max-height:calc(100svh - 2*clamp(16px,3vw,40px));object-fit:contain}
+.ba{position:relative;display:inline-block;max-width:100%;line-height:0;touch-action:pan-y}
+.ba img{display:block}
+.ba #v-before{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:fill;clip-path:inset(0 calc(100% - var(--x,50%)) 0 0);pointer-events:none}
+.ba-h{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 8px rgba(0,0,0,.25);pointer-events:none}
+.ba-h::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232d2a26' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6-6 6 6 6M15 6l6 6-6 6'/%3E%3C/svg%3E") center/22px no-repeat;box-shadow:0 2px 12px rgba(0,0,0,.2)}
+.ba-l{position:absolute;top:14px;padding:7px 11px 6px;border-radius:999px;background:rgba(255,255,255,.92);font:600 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;line-height:1;pointer-events:none}
+.ba-l.b{left:14px}.ba-l.a{right:14px}
+.ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.ba:not(.on) #v-before,.ba:not(.on) .ba-h,.ba:not(.on) .ba-l,.ba:not(.on) input{display:none}
+.v-thumbs button{position:relative}
+.v-thumbs button.hb::after{content:"";position:absolute;right:4px;bottom:4px;width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px #fff}
 .v-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;background:var(--paper);box-shadow:0 2px 12px rgba(0,0,0,.12);font-size:18px}
 .v-prev{left:14px}.v-next{right:14px}
 .v-side{display:flex;flex-direction:column;padding:clamp(24px,3vw,48px);overflow:auto}
@@ -145,7 +164,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 footer{background:var(--w3);display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding:28px var(--pad);font-size:14px;color:rgba(45,42,38,.75)}
 @media (max-width:1000px){.links{display:none}.menu{display:block}}
-@media (max-width:820px){.v{grid-template-columns:1fr;grid-template-rows:minmax(0,58svh) auto;overflow:auto}.v-stage img{max-height:calc(58svh - 32px)}.v-side h2{margin-top:8px}.v-x{position:absolute;top:14px;right:14px;background:var(--paper);padding:10px 14px;border-radius:999px}}
+@media (max-width:820px){.ba-l{top:auto;bottom:12px}.v-stage{min-width:0;overflow:hidden}.v{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,58svh) auto;overflow:auto}.v-stage img{max-height:calc(58svh - 32px)}.v-side h2{margin-top:8px}.v-x{position:absolute;top:14px;right:14px;background:var(--paper);padding:10px 14px;border-radius:999px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
 </style>
 </head>
@@ -167,13 +186,14 @@ footer{background:var(--w3);display:flex;flex-wrap:wrap;justify-content:space-be
   <div class="head"><p class="kicker">Collections</p><h1 id="c-name"></h1><p id="c-line"></p></div>
   <nav class="cats" id="cats" aria-label="Categories"></nav>
   <nav class="subs" id="subs" aria-label="Sub-categories"></nav>
+  <nav class="rooms" id="rooms" aria-label="Rooms"></nav>
   <div class="grid" id="grid"></div>
 </main>
 
 <footer><span>© <span id="yr">2026</span> thehyden.art · Hand-painted Indian heritage wallpapers</span><a href="https://www.instagram.com/thehyden.art/" target="_blank" rel="noopener">@thehyden.art</a></footer>
 
 <div class="v" id="v" role="dialog" aria-modal="true" aria-labelledby="v-name">
-  <div class="v-stage"><button class="v-nav v-prev" type="button" aria-label="Previous photo">←</button><img id="v-img" alt=""><button class="v-nav v-next" type="button" aria-label="Next photo">→</button></div>
+  <div class="v-stage"><button class="v-nav v-prev" type="button" aria-label="Previous photo">←</button><div class="ba" id="ba"><img id="v-img" alt=""><img id="v-before" alt=""><span class="ba-h"></span><span class="ba-l b">Before</span><span class="ba-l a">After</span><input type="range" id="ba-r" min="0" max="100" value="50" aria-label="Before and after"></div><button class="v-nav v-next" type="button" aria-label="Next photo">→</button></div>
   <div class="v-side">
     <button class="v-x xb" type="button" id="v-x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     <p class="kicker" id="v-kick"></p>
@@ -197,16 +217,18 @@ footer{background:var(--w3);display:flex;flex-wrap:wrap;justify-content:space-be
   <div class="s-res" id="s-res"></div>
 </div>
 <script src="settings.js"></script>
-<script src="collections.js"></script>
+<script src="collections.js?v=20261208"></script>
 <script>
 (function(){
-  var $=function(id){return document.getElementById(id)}, C=window.COLLECTIONS, cat, sub, list=[];
+  var $=function(id){return document.getElementById(id)}, C=window.COLLECTIONS, R=window.ROOMS||[], cat, sub, room='', list=[];
   var WA='<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3z"/></svg>';
   var HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3s-7.6-4.6-9.2-9.4C1.7 7.6 3.9 4.3 7.3 4.3c2 0 3.6 1.1 4.7 2.8 1.1-1.7 2.7-2.8 4.7-2.8 3.4 0 5.6 3.3 4.5 6.6-1.6 4.8-9.2 9.4-9.2 9.4z"/></svg>';
   function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
   function subOf(c,k){return c.subs.filter(function(x){return x[0]===k})[0]}
   function subName(c,k){var s=subOf(c,k);return s?s[1]:''}
   function labelOf(c,it){return c.name+(it[1]?' · '+subName(c,it[1]):'')}
+  function befores(it){return it[4]&&it[4].before||[]}
+  function beforeOf(it,i){return befores(it).indexOf(i)>-1?it[2][i].replace(/\.jpg$/,'b.jpg'):''}
   function thumb(it){return it[2][0].indexOf('img/c/')===0?it[2][0].replace(/-1\.jpg$/,'-t.jpg'):it[2][0]}
 
   /* favourites: kept in this visitor's browser only */
@@ -226,23 +248,30 @@ footer{background:var(--w3);display:flex;flex-wrap:wrap;justify-content:space-be
   /* category pages */
   function card(it,i,c){
     var lab=labelOf(c,it);
-    return '<article class="card" style="animation-delay:'+Math.min(i,10)*.05+'s"><button class="card-o" type="button" data-i="'+i+'"><figure><img src="'+thumb(it)+'" alt="'+esc(it[0])+'" loading="lazy">'+(it[2][1]?'<img class="alt" src="'+it[2][1]+'" alt="" loading="lazy">':'')+'</figure><b>'+esc(it[0])+'</b>'+(it[1]?'<span>'+esc(subName(c,it[1]))+'</span>':'')+'</button>'+
+    return '<article class="card" style="animation-delay:'+Math.min(i,10)*.05+'s"><button class="card-o" type="button" data-i="'+i+'"><figure><img src="'+thumb(it)+'" alt="'+esc(it[0])+'" loading="lazy">'+(it[2][1]?'<img class="alt" src="'+it[2][1]+'" alt="" loading="lazy">':'')+(befores(it).length?'<span class="tag">Before &amp; after</span>':'')+'</figure><b>'+esc(it[0])+'</b>'+(it[1]?'<span>'+esc(subName(c,it[1]))+'</span>':'')+'</button>'+
       '<button class="fav" type="button" data-i="'+i+'" data-n="'+esc(it[0])+'" aria-pressed="'+isFav(it[0])+'" aria-label="Save '+esc(it[0])+' to favourites">'+HEART+'</button></article>';
   }
   function route(){
     var h=location.hash.slice(1).split('/');
-    cat=C.filter(function(c){return c.key===h[0]})[0]||C[0];
+    var nc=C.filter(function(c){return c.key===h[0]})[0]||C[0]; if(nc!==cat)room=''; cat=nc;
     sub=cat.subs.some(function(s){return s[0]===h[1]})?h[1]:'';
     document.title=cat.name+' · thehyden.art';
     $('c-name').textContent=cat.name; $('c-line').textContent=cat.line;
-    $('cats').innerHTML=C.map(function(c){return '<a href="#'+c.key+'"'+(c===cat?' aria-current="page"':'')+'>'+c.name+'</a>'}).join('');
+    $('cats').innerHTML=C.map(function(c){return '<a href="#'+c.key+'"'+(c===cat?' aria-current="page"':'')+'>'+c.name+'<sup>'+c.items.length+'</sup></a>'}).join('');
     $('subs').hidden=!cat.subs.length;
     $('subs').innerHTML=cat.subs.length?['<a href="#'+cat.key+'"'+(sub?'':' aria-current="true"')+'>All</a>'].concat(cat.subs.map(function(s){
       return '<a href="#'+cat.key+'/'+s[0]+'"'+(s[0]===sub?' aria-current="true"':'')+'>'+s[1]+(s[2]?'<small>'+s[2]+'</small>':'')+'</a>'})).join(''):'';
-    list=cat.items.filter(function(it){return !sub||it[1]===sub});
-    $('grid').innerHTML=list.map(function(it,i){return card(it,i,cat)}).join('');
+    var inSub=cat.items.filter(function(it){return !sub||it[1]===sub});
+    var rc=R.filter(function(r){return cat.items.some(function(it){return it[4]&&it[4].room===r[0]})});
+    $('rooms').hidden=!rc.length;
+    $('rooms').innerHTML=rc.length?'<span>Room</span>'+['<a href="#" data-r=""'+(room?'':' aria-current="true"')+'>Any</a>'].concat(rc.map(function(r){
+      var n=inSub.filter(function(it){return it[4]&&it[4].room===r[0]}).length;
+      return '<a href="#" data-r="'+r[0]+'"'+(room===r[0]?' aria-current="true"':'')+'>'+r[1]+'<sup>'+n+'</sup></a>'})).join(''):'';
+    list=inSub.filter(function(it){return !room||(it[4]&&it[4].room===room)});
+    $('grid').innerHTML=list.length?list.map(function(it,i){return card(it,i,cat)}).join(''):'<p class="empty">No designs here yet.</p>';
     var a=$('cats').querySelector('[aria-current]'); if(a&&a.scrollIntoView)a.scrollIntoView({block:'nearest',inline:'nearest'});
   }
+  $('rooms').onclick=function(e){var a=e.target.closest('[data-r]');if(!a)return;e.preventDefault();room=a.dataset.r;route()};
   $('grid').onclick=function(e){
     var f=e.target.closest('.fav'); if(f){var it=list[+f.dataset.i];toggleFav(it[0],labelOf(cat,it),thumb(it));return}
     var o=e.target.closest('.card-o'); if(o)openV(list[+o.dataset.i],cat)};
@@ -281,13 +310,17 @@ footer{background:var(--w3);display:flex;flex-wrap:wrap;justify-content:space-be
 
   /* design viewer */
   var v=$('v'), cur, at=0, back;
+  var ba=$('ba'), bar=$('ba-r');
+  function setX(p){ba.style.setProperty('--x',p+'%');bar.value=p}
+  bar.oninput=function(){setX(+bar.value)};
   function showImg(i){at=(i+cur[2].length)%cur[2].length;$('v-img').src=cur[2][at];$('v-img').alt=cur[0]+', photo '+(at+1);
+    var b=beforeOf(cur,at); ba.classList.toggle('on',!!b); if(b){$('v-before').src=b;$('v-before').alt=cur[0]+', the wall before';setX(50)}else $('v-before').removeAttribute('src');
     [].forEach.call($('v-thumbs').children,function(b,j){b.setAttribute('aria-pressed',j===at)})}
   function openV(it,c){
     cur=it; back=document.activeElement;
     var label=labelOf(c,it);
     $('v-kick').textContent=label; $('v-name').textContent=it[0];
-    $('v-thumbs').innerHTML=it[2].length>1?it[2].map(function(s,j){return '<button type="button" aria-label="Photo '+(j+1)+'"><img src="'+s+'" alt=""></button>'}).join(''):'';
+    $('v-thumbs').innerHTML=it[2].length>1?it[2].map(function(s,j){return '<button type="button"'+(beforeOf(it,j)?' class="hb"':'')+' aria-label="Photo '+(j+1)+(beforeOf(it,j)?', with before and after':'')+'"><img src="'+s+'" alt=""></button>'}).join(''):'';
     [].forEach.call($('v-thumbs').children,function(b,j){b.onclick=function(){showImg(j)}});
     var multi=it[2].length>1; [].forEach.call(v.querySelectorAll('.v-nav'),function(b){b.hidden=!multi});
     var ask=window.hydenAsk('Hi! I would love to know more about "'+it[0]+'" ('+label+') from thehyden.art for my wall.');
@@ -296,14 +329,14 @@ footer{background:var(--w3);display:flex;flex-wrap:wrap;justify-content:space-be
       '<button class="btn add" type="button" id="v-add"></button>'+(it[3]?'<a class="v-ig" href="https://www.instagram.com/'+it[3]+'/" target="_blank" rel="noopener">See the post</a>':'');
     var add=$('v-add'); function addLabel(){var on=isFav(it[0]);add.textContent=on?'♥ Saved to favourites':'♡ Save to favourites';add.classList.toggle('on',on)}
     add.onclick=function(){toggleFav(it[0],label,thumb(it));addLabel()}; addLabel();
-    showImg(0); v.classList.add('open'); document.body.style.overflow='hidden'; $('v-x').focus();
+    var first=befores(it).length?befores(it)[0]:0; showImg(first); v.classList.add('open'); document.body.style.overflow='hidden'; $('v-x').focus();
   }
   function closeV(){v.classList.remove('open');document.body.style.overflow='';if(back)back.focus()}
   $('v-x').onclick=closeV; v.querySelector('.v-prev').onclick=function(){showImg(at-1)}; v.querySelector('.v-next').onclick=function(){showImg(at+1)};
 
   addEventListener('keydown',function(e){
     if(e.key==='Escape'){if(sv.classList.contains('open'))closeS();else if(v.classList.contains('open'))closeV();else if(dr.classList.contains('open'))closeD();return}
-    if(v.classList.contains('open')){if(e.key==='ArrowLeft')showImg(at-1);if(e.key==='ArrowRight')showImg(at+1)}
+    if(v.classList.contains('open')){if(document.activeElement===bar)return;if(e.key==='ArrowLeft')showImg(at-1);if(e.key==='ArrowRight')showImg(at+1)}
     if(e.key==='/'&&!sv.classList.contains('open')&&document.activeElement.tagName!=='INPUT'){e.preventDefault();openS()}});
 
   addEventListener('hashchange',function(){route();scrollTo(0,0)}); route(); saveFav();

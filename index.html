@@ -188,8 +188,11 @@ svg[data-map=india] path:first-of-type:not(.im-line){opacity:.22}
 .gal-f{display:flex;gap:10px;flex-wrap:wrap;justify-self:end;padding-bottom:1em}
 .gal-f button{border:1px solid var(--ink);border-radius:999px;padding:10px 16px 9px;font:500 14px/1 var(--sans);transition:background .3s,color .3s}
 .gal-f button[aria-pressed="true"],.gal-f button:hover{background:var(--ink);color:var(--paper)}
-.grid{columns:4 260px;column-gap:12px;padding:0 var(--pad)}
-.grid button{display:block;width:100%;margin:0 0 12px;break-inside:avoid;overflow:hidden;cursor:zoom-in}
+.grid{display:flex;align-items:flex-start;gap:12px;padding:0 var(--pad)}
+.gcol{flex:1;min-width:0}
+.grid button{display:block;width:100%;margin:0 0 12px;overflow:hidden;cursor:zoom-in;background:var(--w3)}
+.grid button.new{animation:gin .8s var(--ease) both}
+@keyframes gin{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 .grid img{width:100%;height:auto;transition:transform 1.2s var(--ease)}
 .grid button:hover img{transform:scale(1.04)}
 .more{display:flex;justify-content:center;padding:36px 0 clamp(80px,10vw,140px)}
@@ -469,7 +472,7 @@ svg[data-map=india] path:first-of-type:not(.im-line){opacity:.35}
   .proj{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:70%;overflow-x:auto;scroll-snap-type:x mandatory}
   .proj li{scroll-snap-align:start}
   .reach{grid-template-columns:1fr}
-  .grid{columns:2}
+  .grid{gap:10px}
   .f-strip{grid-template-columns:1fr 1fr 1fr}
   .lb-stage{padding:0 8px}
 }
@@ -666,8 +669,8 @@ svg[data-map=india] path:first-of-type:not(.im-line){opacity:.35}
 </div>
 
 <script src="settings.js"></script>
-<script src="collections.js"></script>
-<script src="gallery.js"></script>
+<script src="collections.js?v=20261208"></script>
+<script src="gallery.js?v=20261208"></script>
 <script>
 (function(){
   document.documentElement.classList.add('js');
@@ -696,14 +699,27 @@ svg[data-map=india] path:first-of-type:not(.im-line){opacity:.35}
 
   /* gallery */
   var W=window.WORKS||[], grid=$('#grid'), filter='all', shown=0, list=[], STEP=20, names={room:'Installed room',art:'Artwork',studio:'From the studio'};
+  var cols=[], hs=[], perRow=0;
+  function colCount(){var cs=getComputedStyle(grid),w=grid.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);return Math.max(2,Math.min(4,Math.floor((w+12)/272)))}
+  function setup(){perRow=colCount();grid.innerHTML='';cols=[];hs=[];for(var k=0;k<perRow;k++){var c=document.createElement('div');c.className='gcol';grid.appendChild(c);cols.push(c);hs.push(0)}}
+  function place(i,delay){
+    var w=list[i], k=hs.indexOf(Math.min.apply(null,hs)), b=document.createElement('button');
+    hs[k]+=(w[4]?w[5]/w[4]:1)+.04;
+    b.type='button'; b.dataset.i=i; b.setAttribute('aria-label','Open: '+(w[2]||names[w[1]]).replace(/"/g,''));
+    b.innerHTML='<img src="img/g/'+w[0]+'.jpg" alt="" loading="lazy"'+(w[4]?' width="'+w[4]+'" height="'+w[5]+'"':'')+'>';
+    if(delay!=null){b.className='new';b.style.animationDelay=delay+'ms';b.addEventListener('animationend',function(){b.className='';b.style.animationDelay=''},{once:true})}
+    cols[k].appendChild(b);
+  }
   function render(){
     list=W.filter(function(w){return filter==='all'||w[1]===filter});
-    var end=Math.min(list.length,shown+STEP), h='';
-    for(var i=shown;i<end;i++){var w=list[i];h+='<button type="button" data-i="'+i+'" aria-label="Open: '+(w[2]||names[w[1]]).replace(/"/g,'')+'"><img src="img/g/'+w[0]+'.jpg" alt="" loading="lazy"></button>'}
-    grid.insertAdjacentHTML('beforeend',h); shown=end; $('#more').parentNode.hidden=shown>=list.length;
+    var end=Math.min(list.length,shown+STEP);
+    for(var i=shown;i<end;i++)place(i,(i-shown)*35);
+    shown=end; $('#more').parentNode.hidden=shown>=list.length;
   }
-  $$('.gal-f button').forEach(function(b){b.onclick=function(){filter=b.dataset.f;$$('.gal-f button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});grid.innerHTML='';shown=0;render()}});
-  $('#more').onclick=render; render();
+  $$('.gal-f button').forEach(function(b){b.onclick=function(){filter=b.dataset.f;$$('.gal-f button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});setup();shown=0;render()}});
+  var rz; addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){if(colCount()===perRow)return;var n=shown;setup();for(var i=0;i<n;i++)place(i)},150)});
+  setup();
+  $('#more').onclick=function(){render()}; render();
   grid.onclick=function(e){var t=e.target.closest('button');if(!t)return;open(list.map(function(w){return {src:'img/g/'+w[0]+'.jpg',cap:w[2]||names[w[1]],ig:'https://www.instagram.com/'+w[3]+'/'}}),+t.dataset.i)};
 
   /* lightbox */
@@ -724,8 +740,8 @@ svg[data-map=india] path:first-of-type:not(.im-line){opacity:.35}
     addEventListener('scroll',function(){if(!panQ){panQ=true;requestAnimationFrame(pan)}},{passive:true});addEventListener('resize',pan);hli.addEventListener('load',pan);pan()}
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* marquee and Painted Wheel, from collections.js */
-  var names=SH.marquee.map(function(k){return '<span>'+DS[k].name+'</span>'}).join('');
-  $('#mq').innerHTML=names+names;
+  var mqHtml=SH.marquee.map(function(k){return '<span>'+DS[k].name+'</span>'}).join('');
+  $('#mq').innerHTML=mqHtml+mqHtml;
   $('#ring').innerHTML=SH.ring.map(function(r){var x=DS[r[0]],full=x.img[r[1]||'art'],e=x.name.replace(/&/g,'&amp;');
     return '<figure><img decoding="async" src="img/ring/'+full.split('/').pop()+'" data-full="'+full+'" alt="'+e+'" draggable="false"><figcaption>'+e+'</figcaption></figure>'}).join('');
 /* ---- in the round: a 3D ring that turns slowly, drag to spin ---- */

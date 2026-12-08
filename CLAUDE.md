@@ -44,6 +44,12 @@ collections.js THE ONE DESIGN LIST: window.DESIGNS (key = Library shelf slug: na
                Names: South Indian (Telugu) per Mrudhula 2 Nov ('South Indian but a little contemporary'); IG names where readable (Madhumalika = parrot, Vanam = trellis).
                Sub-categories show Telugu + English (Ekam/Solos, Jodi/Duos & Sets, Mala/Patterns, Katha/Storyscapes; Anchu/Classic Edges, Pattu Anchu/Layered Edges).
                Collection page has an Enquiry list (localStorage 'hyden-enq'): add designs, send all in one WhatsApp/Instagram message
+               8 Dec 2026: rebuilt Decals (44) and Borders from her Drive folder 'thehyden.art' (DECAL/Stand alones|Combination|Repetition|Story,
+               BORDER/Simple|Combination with borders, Interiors/<room> = the same rooms with a bare wall). Her folder decides the sub-category per photo;
+               Story was empty so Katha/Storyscapes is hidden. Items from her folders: x(name,sub,slug,n,room,before) -> img/c/<slug>-N.jpg,
+               <slug>-Nb.jpg = bare-wall shot aligned to photo N (only pairs that matched pixel-for-pixel). Collection page: room filter
+               (window.ROOMS), counts on tabs, 'Before & after' card tag, drag slider in the viewer. Interiors/Unused and 6 bare rooms with no
+               matching design were not used. Parrot-band and blossom-band photos are not in her new folder (kept from the old zip). New names are placeholders.
 img/           w*.jpg rooms, wall-*.jpg flat designs, g/ gallery, ring/ (480px carousel images), shelf/ (walnut + roll textures),
                motif/ cut-outs, band/ strips, hero-trellis.jpg (cropped trellis, unused now), mrudula.jpg
 brand/         logo, favicons, client photos
