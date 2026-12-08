@@ -43,6 +43,8 @@
     marquee:['thota','rooted','white-lotus','lotus-whispers','whispers','blush','folkscape','nabhi','parrot'],
     /* Library order sets the shelf layout (library.js shuffles by index), keep it stable */
     library:['parrot','thota','whispers','muggu','white-lotus','trellis','rooted','origami','blossom','folkscape','kolam','blush','nabhi','monkey','lotus-whispers','playroom','lamps','pastel','palms'],
+    /* homepage Before & after: Collections item names (decals and borders that have a bare-wall shot) */
+    walls:['Kobbari Thota','Chirutha Goodu','Dwara Anchu','Tiffin Dabbalu','Jinka Varusa','Roja Anchu'],
     tryon:['playroom','monkey','whispers','origami','muggu','lamps','kolam','trellis','parrot','blossom','thota','rooted','folkscape','white-lotus','lotus-whispers','blush','nabhi']
   };
 

@@ -217,7 +217,7 @@ footer{background:var(--w3);display:flex;flex-wrap:wrap;justify-content:space-be
   <div class="s-res" id="s-res"></div>
 </div>
 <script src="settings.js"></script>
-<script src="collections.js?v=20261208"></script>
+<script src="collections.js?v=20261208b"></script>
 <script>
 (function(){
   var $=function(id){return document.getElementById(id)}, C=window.COLLECTIONS, R=window.ROOMS||[], cat, sub, room='', list=[];
@@ -340,7 +340,8 @@ footer{background:var(--w3);display:flex;flex-wrap:wrap;justify-content:space-be
     if(e.key==='/'&&!sv.classList.contains('open')&&document.activeElement.tagName!=='INPUT'){e.preventDefault();openS()}});
 
   addEventListener('hashchange',function(){route();scrollTo(0,0)}); route(); saveFav();
-  var op=new URLSearchParams(location.search).get('open'); if(op==='search')openS(); if(op==='favourites')openD();
+  var qs=new URLSearchParams(location.search), op=qs.get('open'); if(op==='search')openS(); if(op==='favourites')openD();
+  var dn=qs.get('d'); if(dn){var hit=cat.items.filter(function(it){return it[0]===dn})[0]; if(hit)openV(hit,cat)}
 
   var sheet=$('sheet');
   $('menu').onclick=function(){sheet.classList.add('open');this.setAttribute('aria-expanded','true')};
