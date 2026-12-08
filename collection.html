@@ -286,7 +286,8 @@ footer{background:var(--w3);display:flex;flex-wrap:wrap;justify-content:space-be
   /* search across every collection */
   var ALL=[]; C.forEach(function(c){c.items.forEach(function(it){var s=subOf(c,it[1]);
     var extra=Object.keys(window.DESIGNS||{}).map(function(k){var d=window.DESIGNS[k];return d.name===it[0]?d.note+' '+d.te:''}).join(' ');
-    ALL.push({it:it,c:c,txt:norm([it[0],c.name,s?s[1]+' '+(s[2]||''):'',extra,(window.KEYWORDS||{})[it[0].replace(/, framed in gold$/,'')]||''].join(' '))})})});
+    var rm=it[4]&&it[4].room?R.filter(function(r){return r[0]===it[4].room}).map(function(r){return r[0]+' '+r[1]}).join(' '):'';
+    ALL.push({it:it,c:c,txt:norm([it[0],c.name,s?s[1]+' '+(s[2]||''):'',extra,rm,(window.KEYWORDS||{})[it[0].replace(/, framed in gold$/,'')]||''].join(' '))})})});
   function norm(t){return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/&/g,' and ')}
   var sv=$('s'), sin=$('s-in'), sres=$('s-res'), shits=[], sback;
   function runSearch(){
